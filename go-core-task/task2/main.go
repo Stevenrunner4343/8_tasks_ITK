@@ -1,15 +1,63 @@
 package main
 
-var originalSlice = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+//task2
 
-func sliceExample(input []int) {
+import (
+	"fmt"
+	"math/rand"
+)
+
+var originalSlice []int
+
+func Newslice() {
+	for range 10 {
+		originalSlice = append(originalSlice, rand.Intn(10))
+
+	}
 
 }
-func addElements(input []int, num int) {}
-func copySlice()                       {}
-func removeElement()                   {}
+
+func sliceExample(input []int) []int {
+	var evenNumbersOnly []int
+
+	for _, v := range input {
+		if v%2 == 0 {
+			evenNumbersOnly = append(evenNumbersOnly, v)
+		}
+
+	}
+
+	return evenNumbersOnly
+
+}
+func addElements(input []int, num int) []int {
+	input = append(input, num)
+
+	return input
+
+}
+func copySlice(input []int) []int {
+	var copySlice = input
+	return copySlice
+}
+func removeElement(input []int, idx int) []int {
+	input = append(input[:idx], input[idx+1:]...)
+	return input
+
+}
 
 func main() {
+	Newslice()
+	addElements(originalSlice, 5)
+	sliceExample(originalSlice)
+
+	newCopySlice := copySlice(originalSlice)
+	fmt.Println("копия слайса до изменения", newCopySlice)
+	originalSlice = append(originalSlice, 55)
+	fmt.Println("оригинальный слайс", originalSlice)
+	fmt.Println("копия слайса после изменения", newCopySlice)
+
+	removeElement(originalSlice, 5)
 
 }
 
