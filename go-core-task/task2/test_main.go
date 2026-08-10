@@ -175,14 +175,14 @@ func TestIntegration(t *testing.T) {
 // Бенчмарки
 func BenchmarkSliceExample(b *testing.B) {
 	input := []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		sliceExample(input)
 	}
 }
 
 func BenchmarkAddElements(b *testing.B) {
 	input := []int{1, 2, 3, 4, 5}
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		addElements(input, 6)
 	}
 }
@@ -196,7 +196,7 @@ func BenchmarkCopySlice(b *testing.B) {
 
 func BenchmarkRemoveElement(b *testing.B) {
 	input := []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		removeElement(input, 5)
 	}
 }
