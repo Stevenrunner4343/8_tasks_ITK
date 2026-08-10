@@ -56,6 +56,7 @@ func (m *StringIntMap) Get(key string) (int, bool) {
 func main() {
 	var m StringIntMap
 	m.Add("hello", 5)
+	fmt.Println(m.Copy(m.StringIntMap))
 
 }
 
