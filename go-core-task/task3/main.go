@@ -2,8 +2,61 @@ package main
 
 import "fmt"
 
+type Pair struct {
+	key   string
+	value int
+}
+type StringIntMap struct {
+	StringIntMap []Pair
+}
+
+func (m *StringIntMap) Add(key string, value int) {
+	var p Pair
+	p.key = key
+	p.value = value
+
+	m.StringIntMap = append(m.StringIntMap, p)
+	fmt.Println("результат", m)
+
+}
+
+func (m *StringIntMap) Remove(key string) {
+	for i, v := range m.StringIntMap {
+		if v.key == key {
+			m.StringIntMap = append(m.StringIntMap[:i], m.StringIntMap[i+1:]...)
+			return
+
+		}
+	}
+}
+func (m *StringIntMap) Copy(input []Pair) []Pair {
+	var CopyStringIntMap []Pair = input
+	return CopyStringIntMap
+}
+
+func (m *StringIntMap) Exists(key string) bool {
+	for _, v := range m.StringIntMap {
+
+		if v.key == key {
+			return true
+
+		}
+	}
+	return false
+}
+
+func (m *StringIntMap) Get(key string) (int, bool) {
+	for _, v := range m.StringIntMap {
+		if v.key == key {
+			return v.value, true
+		}
+	}
+	return 0, false
+}
 func main() {
-	fmt.Println("")
+	var m StringIntMap
+	m.Add("hello", 5)
+
 }
 
 /*
